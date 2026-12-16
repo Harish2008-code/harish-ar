@@ -27,7 +27,7 @@
   --hi: #ffffff;
   --accent: #00ffc8;
   --accent-dim: rgba(0, 255, 200, .15);
-  --pixel: #5cc8ff;                 /* light-blue pixel portrait */
+  --pixel: #00ffc8;                 /* pixel portrait = accent colour */
   --mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
   --sans: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
   --r: 6px;
@@ -43,7 +43,7 @@
   --hi: #000000;
   --accent: #e8500e;
   --accent-dim: rgba(232, 80, 14, .12);
-  --pixel: #0a72d1;
+  --pixel: #e8500e;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -511,12 +511,12 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   const canvas = $('#pixelMe');
   const ctx = canvas.getContext('2d');
   const img = new Image();
-  let cols = 0, rows = 0, cells = [], cell = 4, W = 0, H = 0, color = '#5cc8ff';
+  let cols = 0, rows = 0, cells = [], cell = 4, W = 0, H = 0, color = '#00ffc8';
   let startTime = 0, running = false, visible = true;
   const mouse = { x: -1e4, y: -1e4 };
   const FLY = 1300, SPREAD = 1500;           // ms of flight per cube, ms over which cubes depart
 
-  const readColor = () => { color = getComputedStyle(root).getPropertyValue('--pixel').trim() || '#5cc8ff'; };
+  const readColor = () => { color = getComputedStyle(root).getPropertyValue('--pixel').trim() || '#00ffc8'; };
   const ease = t => 1 - Math.pow(1 - t, 3);
 
   function buildCells() {
